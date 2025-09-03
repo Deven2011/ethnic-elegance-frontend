@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethnic Elegance - Indian Clothing & Accessories</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d0d1a;
+            color: #e0e0e0;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #fca311;
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .hero-section {
+            background-image: linear-gradient(rgba(13, 13, 26, 0.8), rgba(13, 13, 26, 0.8)), url('https://images.unsplash.com/photo-1617196238302-7a714c8a5a5c?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(252, 163, 17, 0.2), 0 10px 10px -5px rgba(252, 163, 17, 0.1);
+        }
+        [data-scroll] {
+            transition: opacity 0.8s, transform 0.8s;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        [data-scroll="in"] {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Contact/Order Pop-up Modal -->
+    <div id="popup-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm transition-opacity duration-300">
+        <div class="bg-[#1a1a33] rounded-lg shadow-2xl p-8 max-w-sm w-full mx-4 text-center border border-gray-700 transform transition-transform duration-300 scale-95" id="modal-content">
+            <h3 class="text-2xl font-bold text-white mb-4">Welcome to Ethnic Elegance!</h3>
+            <p class="text-gray-300 mb-6">To place an order directly or for inquiries, please call us.</p>
+            <a href="tel:1234567890" class="block w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-4 rounded-lg transition duration-300 text-lg mb-4">
+                Call: 123-456-7890
+            </a>
+            <button id="close-modal" class="w-full bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300">
+                Continue to Website
+            </button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-[#0d0d1a]/80 backdrop-blur-lg fixed w-full top-0 z-40 transition-all duration-300" id="header">
+        <div class="container mx-auto px-6 py-4">
+            <nav class="flex items-center justify-between">
+                <a href="#" class="text-3xl font-bold text-white">Ethnic<span class="text-orange-400">Elegance</span></a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-lg text-gray-300 hover:text-orange-400">Home</a>
+                    <a href="#categories" class="nav-link text-lg text-gray-300 hover:text-orange-400">Categories</a>
+                    <a href="#featured" class="nav-link text-lg text-gray-300 hover:text-orange-400">Featured</a>
+                    <a href="#about" class="nav-link text-lg text-gray-300 hover:text-orange-400">About Us</a>
+                    <a href="#contact" class="nav-link text-lg text-gray-300 hover:text-orange-400">Contact</a>
+                </div>
+                <button id="mobile-menu-button" class="md:hidden text-white">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </nav>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#121221] px-6 pb-4">
+            <a href="#home" class="block py-2 text-lg text-gray-300 hover:text-orange-400">Home</a>
+            <a href="#categories" class="block py-2 text-lg text-gray-300 hover:text-orange-400">Categories</a>
+            <a href="#featured" class="block py-2 text-lg text-gray-300 hover:text-orange-400">Featured</a>
+            <a href="#about" class="block py-2 text-lg text-gray-300 hover:text-orange-400">About Us</a>
+            <a href="#contact" class="block py-2 text-lg text-gray-300 hover:text-orange-400">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section h-screen flex items-center justify-center text-center pt-20">
+        <div class="container mx-auto px-6" data-scroll>
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-tight mb-4">Timeless Traditions, Modern Style</h1>
+            <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto mb-8">Discover exquisite Indian attire that blends authentic craftsmanship with contemporary design.</p>
+            <a href="#featured" class="bg-orange-500 text-white font-bold py-4 px-10 rounded-full text-lg hover:bg-orange-600 transition-transform hover:scale-105 duration-300 inline-block">Explore Collection</a>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-20 bg-[#0d0d1a]">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12" data-scroll>
+                <h2 class="text-4xl font-bold text-white">Our Collections</h2>
+                <p class="text-gray-400 mt-2">Explore our curated categories of authentic Indian wear.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="relative rounded-lg overflow-hidden group" data-scroll>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPppUqgG0Pel54Wue77w-nNI-ZL1hV914L_A&s" alt="Sarees" class="w-full h-96 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black/50 flex items-end p-6">
+                        <h3 class="text-2xl font-bold text-white">Handwoven Sarees</h3>
+                    </div>
+                    <a href="#" class="absolute inset-0"></a>
+                </div>
+                <div class="relative rounded-lg overflow-hidden group" data-scroll>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3r6GTbfYoSP0-2D0ufyZBu24jH6lzwXwY8w&s" alt="Kurtas" class="w-full h-96 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black/50 flex items-end p-6">
+                        <h3 class="text-2xl font-bold text-white">Embroidered Kurtas</h3>
+                    </div>
+                    <a href="#" class="absolute inset-0"></a>
+                </div>
+                <div class="relative rounded-lg overflow-hidden group" data-scroll>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZU4gLNxkhL3U4TKb6WmAeatKX6LZzxjfhsQ&s" alt="Jewelry" class="w-full h-96 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black/50 flex items-end p-6">
+                        <h3 class="text-2xl font-bold text-white">Statement Jewelry</h3>
+                    </div>
+                    <a href="#" class="absolute inset-0"></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section id="featured" class="py-20 bg-[#121221]">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12" data-scroll>
+                <h2 class="text-4xl font-bold text-white">Featured Products</h2>
+                <p class="text-gray-400 mt-2">Handpicked selections just for you.</p>
+            </div>
+            <div class="relative overflow-hidden group">
+                <div class="flex animate-scroll" id="scroll-wrapper">
+                    <!-- Products will be injected here by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Us Section -->
+    <section id="about" class="py-20 bg-[#0d0d1a]">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2" data-scroll>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXSImhQLi1dAS4NYio9MaOrHNNTBkSCAlX4Q&s" alt="Our Artisans" class="rounded-lg shadow-2xl">
+                </div>
+                <div class="lg:w-1/2 text-center lg:text-left" data-scroll>
+                    <h2 class="text-4xl font-bold text-white">Weaving Stories, Not Just Threads</h2>
+                    <p class="text-gray-400 mt-4 mb-6">Ethnic Elegance was born from a desire to bring the rich tapestry of Indian craftsmanship to the world. We partner with skilled artisans from across the country to create pieces that are not just beautiful, but also carry a legacy of tradition and artistry. Each garment is a celebration of heritage, designed for the modern connoisseur.</p>
+                    <a href="#" class="text-orange-400 font-semibold hover:text-orange-500 transition-colors">Learn More &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section id="newsletter" class="py-20 bg-cover bg-center" style="background-image: linear-gradient(rgba(13, 13, 26, 0.9), rgba(13, 13, 26, 0.9)), url('https://www.womenonwings.com/wp-content/uploads/2017/11/from-Yourstory-article.jpg')">
+        <div class="container mx-auto px-6 text-center" data-scroll>
+            <h2 class="text-4xl font-bold text-white">Join Our Inner Circle</h2>
+            <p class="text-gray-300 mt-2 mb-8 max-w-2xl mx-auto">Subscribe for exclusive offers, a look at our new collections, and stories from our artisans.</p>
+            <form class="max-w-md mx-auto">
+                <div class="flex items-center">
+                    <input type="email" placeholder="Enter your email" class="w-full bg-gray-800/50 text-white placeholder-gray-400 border border-gray-600 rounded-l-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                    <button type="submit" class="bg-orange-500 text-white font-bold py-3 px-6 rounded-r-lg hover:bg-orange-600 transition-colors">Subscribe</button>
+                </div>
+            </form>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer id="contact" class="bg-[#121221] text-gray-400">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-white">Ethnic<span class="text-orange-400">Elegance</span></h3>
+                    <p class="mt-2">Celebrating Indian heritage through fashion.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white">Quick Links</h4>
+                    <ul class="mt-4 space-y-2">
+                        <li><a href="#home" class="hover:text-orange-400">Home</a></li>
+                        <li><a href="#categories" class="hover:text-orange-400">Categories</a></li>
+                        <li><a href="#about" class="hover:text-orange-400">About Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white">Support</h4>
+                    <ul class="mt-4 space-y-2">
+                        <li><a href="#" class="hover:text-orange-400">FAQ</a></li>
+                        <li><a href="#" class="hover:text-orange-400">Shipping & Returns</a></li>
+                        <li><a href="#" class="hover:text-orange-400">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white">Follow Us</h4>
+                    <div class="flex mt-4 space-x-4">
+                        <a href="#" class="hover:text-orange-400">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg>
+                        </a>
+                        <a href="#" class="hover:text-orange-400">
+                           <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.024.06 1.378.06 3.808s-.012 2.784-.06 3.808c-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.024.048-1.378.06-3.808.06s-2.784-.012-3.808-.06c-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.048-1.024-.06-1.378-.06-3.808s.012-2.784.06-3.808c.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 016.345 2.525c.636-.247 1.363-.416 2.427-.465C9.792 2.013 10.146 2 12.315 2zm-1.111 4.868a4.002 4.002 0 00-4.002 4.002 4.002 4.002 0 004.002 4.002 4.002 4.002 0 004.002-4.002 4.002 4.002 0 00-4.002-4.002zm0 6.671a2.669 2.669 0 01-2.669-2.669 2.669 2.669 0 012.669-2.669 2.669 2.669 0 012.669 2.669 2.669 2.669 0 01-2.669 2.669zm5.308-6.082a.962.962 0 100-1.924.962.962 0 000 1.924z" clip-rule="evenodd" /></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-6 text-center text-sm">
+                <p>&copy; 2024 Ethnic Elegance. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Modal script
+            const body = document.body;
+            const modal = document.getElementById('popup-modal');
+            const modalContent = document.getElementById('modal-content');
+            const closeModalButton = document.getElementById('close-modal');
+
+            // Show modal on page load
+            body.style.overflow = 'hidden'; // Prevent background scrolling
+            modal.classList.remove('opacity-0');
+            modal.classList.add('opacity-100');
+            modalContent.classList.remove('scale-95');
+            modalContent.classList.add('scale-100');
+
+
+            // Function to close modal
+            const closeModal = () => {
+                modal.classList.add('opacity-0');
+                modal.classList.remove('opacity-100');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    body.style.overflow = 'auto'; // Re-enable scrolling
+                }, 300); // Match transition duration
+            };
+
+            // Event listener for the close button
+            closeModalButton.addEventListener('click', closeModal);
+
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Featured products data
+            const products = [
+                { name: 'Crimson Silk Saree', price: '$189.99', img: 'https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQdrODZKIfMGY3wEqoPXHVBxF-BDDqwUaTRTchblDxBQlULIe6TNfrRXeu9nyIupAYnsRwD4QstYkqHT-YvxziS0kYO1cATcmRARD0h1sod_NDTb-6SbzdhDA&usqp=CAc' },
+                { name: 'Azure Blue Kurta', price: '$79.99', img: 'https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcT5iYmMv3zxnjCAIc4emmVwf-Se9-fQlQybIvA5Ly-TJKGosuBNQsG3zX2dcRLApyLV1nc5E8KM1FsR9I5O1iDIM1AYQn9NQd4k-93kHn2yh0dPX_6eLt9aGFs&usqp=CAc' },
+                { name: 'Golden Temple Necklace', price: '$129.99', img: 'https://images.meesho.com/images/products/518813004/f7a8z_512.webp?width=512' },
+                { name: 'Ivory White Lehenga', price: '$299.99', img: 'https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSwHgyh4nU_cOYReKN8TXZRsAtfaiglnfHEcKnHOBNH4fiKAP4sfgYpQEwblGmXCGH-7A72ubrfOYnjy4MtNU2IjRcj-V7ExJE_3q7Uv8nyh3Uy2T3j89gmRQ&usqp=CAc' },
+                { name: 'Peacock Feather Earrings', price: '$49.99', img: 'https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRixds7Bs87_HSp2xO1mlSQvGEFXfmETaF3dHhtWG0bxh-Sdzj6LrE7huD1Iy7QBwV1AAUmGwlEFraRnIXgo5Kt90ZGHfP5M0H2XH4x3jDX&usqp=CAc' },
+                { name: 'Royal Velvet Sherwani', price: '$249.99', img: 'https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcR-ieaUjMxBFUgGR1qWGFcHz91HxA5PK227rRdXanzavOWokmEZ2wUU0c-00fW4gAw--dtJ4EQKnjFS2osnuZFagdrBqYdoeittu5xhToMpU8JwF6E_Rec-_w' },
+                { name: 'Marigold Banarasi Dupatta', price: '$69.99', img: 'https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRntbCAXciSclTncOl-7A15HYEVqHMbwumxRQzxGmseU3uTaaOkmv2RlJnMLyKA43pZBUDazi3RuM6i_2HX0J6aKIumrbbs4IIDhSEjIIFB&usqp=CAc' }
+            ];
+
+            // Infinite scroll setup for featured products
+            const scrollWrapper = document.getElementById('scroll-wrapper');
+            const productsWithDuplicates = [...products, ...products]; // Duplicate for seamless loop
+            productsWithDuplicates.forEach(product => {
+                const productEl = document.createElement('div');
+                productEl.className = 'product-card flex-shrink-0 w-80 bg-[#1a1a33] rounded-lg overflow-hidden m-4';
+                productEl.innerHTML = `
+                    <img src="${product.img}" alt="${product.name}" class="w-full h-96 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white">${product.name}</h3>
+                        <p class="text-lg text-orange-400 mt-2">${product.price}</p>
+                    </div>
+                `;
+                scrollWrapper.appendChild(productEl);
+            });
+            scrollWrapper.style.animation = `scroll ${products.length * 5}s linear infinite`;
+
+            // Scroll animations for sections
+            const scrollElements = document.querySelectorAll('[data-scroll]');
+            const elementInView = (el, dividend = 1) => {
+                const elementTop = el.getBoundingClientRect().top;
+                return (
+                    elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend
+                );
+            };
+            const displayScrollElement = (element) => {
+                element.setAttribute('data-scroll', 'in');
+            };
+            const handleScrollAnimation = () => {
+                scrollElements.forEach((el) => {
+                    if (elementInView(el, 1.25)) {
+                        displayScrollElement(el);
+                    }
+                });
+            };
+            window.addEventListener('scroll', handleScrollAnimation);
+            handleScrollAnimation(); // Trigger on load
+
+            // Sticky header on scroll
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('py-2', 'shadow-lg');
+                    header.classList.remove('py-4');
+                } else {
+                    header.classList.remove('py-2', 'shadow-lg');
+                    header.classList.add('py-4');
+                }
+            });
+        });
+    </script>
+    <style>
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-22rem * 7)); } /* 20rem card width + 2rem margin * 7 products */
+        }
+        .animate-scroll:hover {
+            animation-play-state: paused;
+        }
+    </style>
+</body>
+</html>
+
